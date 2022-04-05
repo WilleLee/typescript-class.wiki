@@ -135,3 +135,52 @@ class 형태로 인터페이스 형성 시 js 파일에서 확인 가능
 
 한편 ts에서 어떤 변수를 public이 아닌 private 키워드로 지정하면 외부 호출 불가능
 error! Property 'age' is private and only accessible within class 'Human'.
+
+
+// Blockchain을 만들어보자!
+// install crypto-js and import * as CryptoJS from "crypto-js";
+
+class Block {
+  public index: number;
+  public hash: strng;
+  public previousHash: string;
+  public data: string;
+  public timeStamp: number;
+
+  static calculateBlockHash = (
+    index: number,
+    previousHash: string,
+    timeStamp: number,
+    data: string
+  ): string => {
+    return CryptoJS.SHA256(index + previousHash + timeStamp + data).toString();
+  } // 객체를 생성하지 않고도 메서드 사용 가능(static)
+
+  constructor(
+    index: number,
+    hash: strng,
+    previousHash: string,
+    data: string,
+    timeStamp: number
+  ){
+    this.index = index;
+    this.hash = hash;
+    this.previousHash = previousHash;
+    this.data = data;
+    this.timeStamp = timeStamp;
+  }
+}
+
+const genesisBlock:Block = new Block(0, "38258625", "", "Hello", 123456);
+
+let blockchain: Block[] = [genesisBlock]; // blockchain = array of blocks
+
+const getBlockchain = (): Block[] => blockchain;
+
+const getLatestBlock = (): Block => blockchain[blockchain.length - 1];
+
+const getNewTimeStamp = (): number => Math.round(new Date().getTime() / 1000);
+
+export {};
+
+// install crypto-js and import * as CryptoJS from "crypto-js";
